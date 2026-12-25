@@ -223,7 +223,8 @@
     right: 6%;
     bottom: 100%;
     z-index: 0;
-    width: clamp(260px, 22vw, 340px);
+    /* limitada também pela altura: senão a cabeça fica atrás do menu em telas baixas */
+    width: min(22vw, 38svh, 340px);
     margin-bottom: -110px;
     pointer-events: none;
     animation: avatarFloat 6s ease-in-out infinite;
