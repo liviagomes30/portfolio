@@ -75,14 +75,6 @@ main {
 
 .desk .win.is-open {
   display: flex;
-  animation: abrir 0.16s steps(4);
-}
-
-@keyframes abrir {
-  from {
-    transform: scale(0.7);
-    opacity: 0;
-  }
 }
 
 .desk .win__bar {

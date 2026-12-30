@@ -1,3 +1,4 @@
+import { zoomOutline } from './motion.js';
 import { createIcon } from './sprites.js';
 
 const MARGIN = 12;
@@ -10,6 +11,9 @@ let cascade = 0;
 
 const barHeight = () => document.querySelector('.tarefas').offsetHeight;
 const isVisible = (win) => win.classList.contains('is-open');
+const rectOf = (element) => element?.getBoundingClientRect();
+const iconOf = (win) => document.querySelector(`.icones a[href="#${win.id}"]`) ?? document.querySelector('.iniciar');
+const taskOf = (win) => taskbar.querySelector(`[data-janela="${win.id}"]`);
 
 function place(win, x, y) {
   const maxX = window.innerWidth - win.offsetWidth - MARGIN;
@@ -44,6 +48,7 @@ function renderTaskbar() {
       const item = document.createElement('li');
       const button = document.createElement('button');
       button.type = 'button';
+      button.dataset.janela = win.id;
       button.setAttribute('aria-pressed', win.classList.contains('is-active') && isVisible(win));
       const label = document.createElement('span');
       label.textContent = win.querySelector('.win__title').textContent;
@@ -62,11 +67,13 @@ export function openWindow(id, opener) {
   const win = document.getElementById(id);
   if (!win?.classList.contains('win')) return false;
   const isNew = !win.dataset.running;
+  const origin = !isVisible(win) && window.livos.isDesk() ? rectOf(opener?.isConnected ? opener : (taskOf(win) ?? iconOf(win))) : null;
   win.dataset.running = 'true';
   win.classList.add('is-open');
   if (opener && !win.contains(opener)) openers.set(win, opener);
   if (isNew) placeInCascade(win);
   activate(win);
+  if (origin) zoomOutline(origin, rectOf(win), 220);
   if (!opener || !win.contains(opener)) win.focus({ preventScroll: true });
   window.dispatchEvent(new CustomEvent('livos:janela', { detail: id }));
   return true;
@@ -82,13 +89,16 @@ function focusFallback() {
 }
 
 function minimize(win) {
+  const from = rectOf(win);
   win.classList.remove('is-open');
   clearHash(win);
   activateTopmost();
+  zoomOutline(from, rectOf(taskOf(win)), 150);
   focusFallback();
 }
 
 function close(win) {
+  zoomOutline(rectOf(win), rectOf(iconOf(win)), 150);
   win.classList.remove('is-open');
   setMax(win, false);
   delete win.dataset.running;

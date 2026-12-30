@@ -36,6 +36,8 @@
   if (firstVisit && !calm && !location.hash && root.classList.contains('desk')) {
     root.classList.add('booting');
     setTimeout(() => root.classList.remove('booting'), 1100);
+    root.classList.add('entrada');
+    setTimeout(() => root.classList.remove('entrada'), 2700);
   }
   write(sessionStorage, 'livos-boot', '1');
 
