@@ -49,6 +49,7 @@ Depois abra http://localhost:8000.
 | Editar textos, links e certificados | `index.html` |
 | Mudar um desenho em pixel | `js/sprites.js` (cada item é `[cor, x, y, largura, altura]`) |
 | Mudar as falas do Byte | `js/byte.js` |
+| Ajustar as animações | `css/motion.css` e `js/motion.js` |
 | Mudar a Lívia ou o Cheddar | `js/dupla.js` e as imagens `img/livia-*.webp` e `img/cheddar-*.png` |
 | Adicionar um projeto | copiar um `<article class="pasta">` e um link em `.fichario__abas` |
 | Adicionar um certificado | copiar uma linha da tabela em `#merito` |
