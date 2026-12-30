@@ -3,44 +3,35 @@
 Site estático em HTML, CSS e JavaScript puros (sem build, sem dependências).
 Publicado em **https://livdev.com.br** via GitHub Pages.
 
+## Conceito
+
+O portfólio é o **livOS**, um sistema operacional em pixel art. Em telas grandes, cada
+seção é uma janela; no celular, no modo de leitura e sem JavaScript, a mesma página
+vira uma rolagem normal.
+
 ## Estrutura
 
 ```
 portfolio/
-├── index.html              # conteúdo da página (uma <section> por bloco)
-├── CNAME                   # domínio do GitHub Pages (não apagar)
+├── index.html          # conteúdo da página (uma <section class="win"> por janela)
+├── CNAME               # domínio do GitHub Pages (não apagar)
 ├── css/
-│   ├── tokens.css          # cores, fontes e raios (identidade visual)
-│   ├── base.css            # reset, acessibilidade e animação de entrada
-│   ├── components.css      # nav, abas, cards escuros, janela, botões, títulos
-│   ├── mascot.css          # mascote Byte
-│   ├── noscript.css        # fallback para quem desativa o JavaScript
-│   └── sections/           # um arquivo por seção
-│       ├── hero.css
-│       ├── about.css
-│       ├── skills.css
-│       ├── stats.css
-│       ├── projects.css
-│       ├── process.css
-│       ├── experience.css
-│       ├── honors.css
-│       ├── education.css
-│       ├── contact.css
-│       └── footer.css
+│   ├── tokens.css      # cores, fontes e bordas (identidade visual)
+│   ├── base.css        # reset, botões, listas e acessibilidade
+│   ├── desktop.css     # capa, ícones, barra de tarefas, menu Iniciar, Byte
+│   ├── windows.css     # moldura das janelas e impressão
+│   └── apps.css        # conteúdo de cada janela
 ├── js/
-│   ├── nav.js              # menu mobile
-│   ├── mascot.js           # mascote Byte (cria o DOM, segue a rolagem e o cursor)
-│   ├── avatar.js           # inclinação do avatar 3D da hero (telas grandes)
-│   ├── stats.js            # contagem animada dos números
-│   ├── nav-active.js       # destaca no menu a seção visível
-│   └── reveal.js           # animação de entrada ao rolar
+│   ├── mode.js         # escolhe entre desktop e leitura antes da página pintar
+│   ├── main.js         # inicia os módulos
+│   ├── sprites.js      # ícones, Lívia e Byte em pixel art
+│   ├── scenery.js      # cenário, que acompanha a hora do dia
+│   ├── windows.js      # abrir, arrastar, minimizar, maximizar e fechar
+│   ├── desktop.js      # menu Iniciar, tela de desligar, relógio
+│   ├── byte.js         # mascote Byte
+│   └── apps.js         # Paint, pastas de projetos, abas, instalador e mensagem
 └── img/
-    ├── avatar.webp         # avatar 3D da hero (fundo transparente)
-    ├── livia.jpg
-    └── favicon.svg
 ```
-
-A ordem dos `<link>` no `<head>` importa: tokens, base, componentes e depois as seções.
 
 ## Rodar localmente
 
@@ -56,10 +47,11 @@ Depois abra http://localhost:8000.
 |---|---|
 | Trocar cores ou fontes | `css/tokens.css` |
 | Editar textos, links e certificados | `index.html` |
-| Ajustar o visual de uma seção | `css/sections/<seção>.css` |
-| Ajustar nav, botões ou cards compartilhados | `css/components.css` |
-| Adicionar um projeto | copiar um `<article class="project-card">` dentro de `#projetos` |
-| Adicionar um certificado | copiar um `<article class="honor-card">` dentro de `#merito` |
+| Mudar um desenho em pixel | `js/sprites.js` (cada item é `[cor, x, y, largura, altura]`) |
+| Mudar as falas do Byte | `js/byte.js` |
+| Mudar a Lívia ou o Cheddar | `js/dupla.js` e as imagens `img/livia-*.webp` e `img/cheddar-*.png` |
+| Adicionar um projeto | copiar um `<article class="pasta">` e um link em `.fichario__abas` |
+| Adicionar um certificado | copiar uma linha da tabela em `#merito` |
 
 ## Publicação
 

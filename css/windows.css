@@ -1,0 +1,208 @@
+.win {
+  position: relative;
+  margin: 0 11px 44px;
+  background: var(--paper);
+  box-shadow: var(--edge), 8px 8px 0 rgb(23 22 43 / 0.35);
+}
+
+.win--royal { --cor: var(--royal); --sobre-cor: #fff; }
+.win--butter { --cor: var(--butter); }
+.win--mint { --cor: var(--mint); }
+.win--lilac { --cor: var(--lilac); }
+.win--tangerine { --cor: var(--tangerine); }
+.win--sky { --cor: var(--sky); }
+.win--coral { --cor: var(--coral); }
+.win--ink { --cor: var(--ink); --sobre-cor: #fff; }
+
+.win--extra {
+  display: none;
+}
+
+main {
+  padding-bottom: calc(var(--bar) + 40px);
+}
+
+.win__bar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  height: 44px;
+  padding: 0 10px;
+  color: var(--sobre-cor, var(--ink));
+  background: var(--cor);
+  border-bottom: var(--px) solid var(--ink);
+}
+
+.win__title {
+  flex: 1;
+  overflow: hidden;
+  font-size: 1.375rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.win__controls {
+  display: none;
+}
+
+.win__body {
+  padding: 22px 18px 26px;
+}
+
+.desk main {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  padding: 0;
+  pointer-events: none;
+}
+
+.desk main > * {
+  pointer-events: auto;
+}
+
+.desk .win {
+  position: absolute;
+  top: var(--y, 40px);
+  left: var(--x, 300px);
+  display: none;
+  flex-direction: column;
+  width: min(var(--largura, 760px), calc(100vw - 40px));
+  max-height: calc(100dvh - var(--bar) - 36px);
+  margin: 0;
+}
+
+.desk .win.is-open {
+  display: flex;
+  animation: abrir 0.16s steps(4);
+}
+
+@keyframes abrir {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+}
+
+.desk .win__bar {
+  flex: none;
+  touch-action: none;
+  user-select: none;
+}
+
+.desk .win:not(.is-active) .win__bar {
+  color: var(--ink);
+  background: var(--chrome-dark);
+}
+
+.desk .win__controls {
+  display: flex;
+  gap: 9px;
+}
+
+.win__controls button {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  color: var(--ink);
+  background: var(--chrome);
+  box-shadow: 0 0 0 2px var(--ink), var(--bevel);
+}
+
+.win__controls button:focus-visible {
+  outline-color: var(--sobre-cor, var(--ink));
+}
+
+.win:not(.is-active) .win__controls button:focus-visible {
+  outline-color: var(--ink);
+}
+
+.win__controls button:active {
+  box-shadow: 0 0 0 2px var(--ink), var(--bevel-in);
+}
+
+.win__controls span {
+  width: 12px;
+  height: 12px;
+}
+
+[data-win='min'] span {
+  border-bottom: 3px solid;
+}
+
+[data-win='max'] span {
+  border: 2px solid;
+  border-top-width: 4px;
+}
+
+.win.is-max [data-win='max'] span {
+  width: 10px;
+  height: 10px;
+  box-shadow: 3px -3px 0 -1px var(--chrome), 3px -3px 0 1px var(--ink);
+}
+
+[data-win='close'] {
+  background: var(--coral) !important;
+}
+
+[data-win='close'] span {
+  background: linear-gradient(45deg, transparent 41%, currentColor 41% 59%, transparent 59%),
+    linear-gradient(-45deg, transparent 41%, currentColor 41% 59%, transparent 59%);
+}
+
+.desk .win__body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 24px;
+  scrollbar-color: var(--ink) var(--chrome);
+}
+
+.desk .win.is-max {
+  top: 3px;
+  left: 3px;
+  width: calc(100vw - 6px);
+  height: calc(100dvh - var(--bar) - 6px);
+  max-height: none;
+}
+
+.desk #sobre { --largura: 860px; }
+.desk #projetos { --largura: 960px; }
+.desk #habilidades { --largura: 800px; }
+.desk #experiencia { --largura: 900px; }
+.desk #merito { --largura: 700px; }
+.desk #formacao { --largura: 740px; }
+.desk #processo { --largura: 500px; }
+.desk #contato { --largura: 720px; }
+.desk #lixeira { --largura: 420px; }
+
+@media print {
+  .cenario, .tarefas, .byte, .menu, .alerta, .dupla, .gato, .icones, .dica, .paint__tools, .paint__colors, .paint__hint, .msg {
+    display: none !important;
+  }
+
+  .desk body, .desk main, .desk .win, .desk .win__body {
+    position: static;
+    display: block;
+    width: auto;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .desk .capa {
+    position: static;
+  }
+}
+
+@media (min-width: 700px) {
+  html:not(.desk) :is(.win, .capa, .alerta, .dupla) {
+    margin-inline: max(23px, calc(50vw - 440px));
+  }
+
+  html:not(.desk) .capa {
+    padding-inline: 0;
+  }
+}
