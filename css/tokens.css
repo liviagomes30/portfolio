@@ -1,34 +1,27 @@
-/* ============================================================
-   Design tokens
-   Cores, fontes e raios. Para mudar a identidade visual, edite apenas este arquivo.
-   ============================================================ */
-
 :root {
-  /* Cores (paleta das referências) */
-  --cream: #FFFFF1;
-  --cream-dark: #E4E5D6;
-  --blue: #1D71B8;
-  --blue-hover: #1A67A7;
-  --blue-light: #36A9E1;
-  --navy: #1A67A7;
-  --navy-deep: #313234;
-  --dark: #313234;
-  --dark-bg: #313234;
-  --text: #313234;
-  --text-muted: #66696D;
-  --text-light: #FFFFF1;
-  --text-light-muted: #B4B7BA;
-  --border-light: #D1D3D4;
-  --gray-card: #D1D3D4;
+  --ink: #17162b;
+  --paper: #fffefa;
+  --chrome: #e6e3f1;
+  --chrome-dark: #a9a4c4;
+  --muted: #55526e;
 
-  /* Tipografia */
-  --font-display: 'Sora', system-ui, sans-serif;
-  --font-body: 'Manrope', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --royal: #2438c9;
+  --butter: #ffd84d;
+  --mint: #74e0b4;
+  --lilac: #c6b0fa;
+  --tangerine: #ffa845;
+  --coral: #ff7a66;
+  --sky: #8fd0ff;
+  --grass: #3f8f3a;
 
-  /* Raios de borda */
-  --radius: 14px;
-  --radius-sm: 8px;
-  --radius-lg: 20px;
-  --radius-pill: 100px;
+  --font-pixel: 'Jersey 15', system-ui, sans-serif;
+  --font-text: 'IBM Plex Sans', system-ui, sans-serif;
+
+  --px: 3px;
+  --bar: 48px;
+
+  --edge: 0 calc(var(--px) * -1) 0 var(--ink), 0 var(--px) 0 var(--ink),
+    calc(var(--px) * -1) 0 0 var(--ink), var(--px) 0 0 var(--ink);
+  --bevel: inset 2px 2px 0 rgb(255 255 255 / 0.75), inset -2px -2px 0 rgb(23 22 43 / 0.22);
+  --bevel-in: inset 2px 2px 0 rgb(23 22 43 / 0.3), inset -2px -2px 0 rgb(255 255 255 / 0.4);
 }

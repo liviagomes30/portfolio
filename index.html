@@ -51,1221 +51,522 @@
       }
     </script>
     <meta property="og:locale" content="pt_BR" />
-    <meta name="theme-color" content="#1D71B8" />
+    <meta name="theme-color" content="#2438C9" />
     <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-    <!-- Estilos (a ordem importa: tokens > base > componentes > seções) -->
+    <link href="https://fonts.googleapis.com/css2?family=Jersey+15&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/tokens.css" />
     <link rel="stylesheet" href="css/base.css" />
-    <link rel="stylesheet" href="css/components.css" />
-    <link rel="stylesheet" href="css/sections/hero.css" />
-    <link rel="stylesheet" href="css/sections/about.css" />
-    <link rel="stylesheet" href="css/sections/skills.css" />
-    <link rel="stylesheet" href="css/sections/stats.css" />
-    <link rel="stylesheet" href="css/sections/projects.css" />
-    <link rel="stylesheet" href="css/sections/process.css" />
-    <link rel="stylesheet" href="css/sections/experience.css" />
-    <link rel="stylesheet" href="css/sections/honors.css" />
-    <link rel="stylesheet" href="css/sections/education.css" />
-    <link rel="stylesheet" href="css/sections/contact.css" />
-    <link rel="stylesheet" href="css/sections/footer.css" />
-    <link rel="stylesheet" href="css/mascot.css" />
-    <noscript><link rel="stylesheet" href="css/noscript.css" /></noscript>
+    <link rel="stylesheet" href="css/desktop.css" />
+    <link rel="stylesheet" href="css/windows.css" />
+    <link rel="stylesheet" href="css/apps.css" />
+    <script src="js/mode.js"></script>
   </head>
   <body>
-    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <a class="skip-link" href="#sobre">Pular para o conteúdo</a>
+    <canvas class="cenario" aria-hidden="true"></canvas>
 
-    <!-- NAV -->
-    <nav class="nav" aria-label="Navegação principal">
-      <div class="nav__inner">
-        <a href="#" class="nav__logo">livdev<span>.</span></a>
-        <ul class="nav__links" id="menu-principal" role="list">
-          <li><a href="#sobre" class="nav__link">Sobre</a></li>
-          <li><a href="#habilidades" class="nav__link">Habilidades</a></li>
-          <li><a href="#projetos" class="nav__link">Projetos</a></li>
-          <li><a href="#experiencia" class="nav__link">Experiência</a></li>
-          <li><a href="#merito" class="nav__link">Mérito</a></li>
-          <li><a href="#contato" class="nav__link">Contato</a></li>
+    <main id="desktop">
+      <header class="capa">
+        <h1>Lívia Gomes</h1>
+        <p>Desenvolvedora full-stack de aplicações web, do backend ao frontend, com microsserviços, DDD e entrega contínua.</p>
+        <div class="dica">
+          <span class="dica__desk">Clique nos ícones ao lado para abrir cada janela.</span>
+          <span class="dica__rolagem">Role a tela ou toque em Iniciar para navegar.</span>
+        </div>
+      </header>
+
+      <nav class="icones" aria-label="Seções do portfólio">
+        <ul role="list">
+          <li><a href="#sobre"><span class="px" data-sprite="retrato"></span><span>Sobre mim</span></a></li>
+          <li><a href="#projetos"><span class="px" data-sprite="pasta"></span><span>Projetos</span></a></li>
+          <li><a href="#habilidades"><span class="px" data-sprite="abas"></span><span>Habilidades</span></a></li>
+          <li><a href="#experiencia"><span class="px" data-sprite="disquete"></span><span>Experiência</span></a></li>
+          <li><a href="#merito"><span class="px" data-sprite="trofeu"></span><span>Mérito</span></a></li>
+          <li><a href="#formacao"><span class="px" data-sprite="livro"></span><span>Formação</span></a></li>
+          <li><a href="#contato"><span class="px" data-sprite="carta"></span><span>Contato</span></a></li>
+          <li><a href="#lixeira"><span class="px" data-sprite="lixeira"></span><span>Lixeira</span></a></li>
         </ul>
-        <div class="nav__scrim" aria-hidden="true"></div>
-        <button
-          class="nav__toggle"
-          aria-label="Abrir menu"
-          aria-expanded="false"
-          aria-controls="menu-principal"
-        >
-          <span></span><span></span><span></span>
-        </button>
+      </nav>
+
+      <div class="alerta" role="group" aria-labelledby="alerta-titulo">
+        <div class="alerta__bar" id="alerta-titulo">Erro</div>
+        <div class="alerta__body">
+          <span class="px" data-sprite="erro"></span>
+          <p>Seu projeto está sem uma Lívia.</p>
+        </div>
+        <div class="acoes">
+          <a class="btn btn--royal" href="#processo">Corrigir</a>
+          <a class="btn" href="#projetos">Ver projetos</a>
+        </div>
       </div>
-    </nav>
 
-    <main id="conteudo">
-      <!-- ═══════ HERO ═══════ -->
-      <section class="hero" aria-label="Apresentação">
-        <div class="hero__container">
-          <h1 class="hero__massive">Portfólio<span>.</span></h1>
+      <div class="dupla">
+        <div class="gato">
+          <span class="gato__fala" role="status"></span>
+          <button type="button" class="gato__corpo" aria-label="Cheddar, o gato da Lívia. Fazer carinho"><img src="img/cheddar-frente.png" alt="" width="23" height="29" draggable="false" /></button>
+        </div>
+        <button type="button" class="livia" aria-label="Lívia em pixel art. Abrir Sobre mim"><img src="img/livia-frente.webp" alt="" width="252" height="660" draggable="false" /></button>
+      </div>
 
-          <div class="hero__layout">
-            <div class="hero__left">
-              <div class="hero__name-block">
-                <div>
-                  <div class="hero__name-label">Lívia<br />Gomes</div>
-                  <div class="hero__role-label">
-                    Desenvolvedora Full-Stack de aplicações web
-                  </div>
-                </div>
-              </div>
-              <p class="hero__desc">
-                Construindo <strong>aplicações web completas</strong> — do
-                backend ao frontend — com
-                <strong>microsserviços, DDD e entrega contínua</strong>.
-              </p>
-              <div class="hero__ctas">
-                <a href="#projetos" class="btn btn--primary">Ver projetos</a>
-                <a href="#contato" class="btn btn--outline"
-                  >Entrar em contato</a
-                >
-              </div>
+      <section id="sobre" class="win win--royal" aria-labelledby="sobre-titulo" tabindex="-1">
+        <header class="win__bar">
+          <span class="px" data-sprite="retrato"></span>
+          <h2 class="win__title" id="sobre-titulo">Sobre mim</h2>
+          <div class="win__controls">
+            <button type="button" data-win="min" aria-label="Minimizar Sobre mim"><span></span></button>
+            <button type="button" data-win="max" aria-label="Maximizar Sobre mim"><span></span></button>
+            <button type="button" data-win="close" aria-label="Fechar Sobre mim"><span></span></button>
+          </div>
+        </header>
+        <div class="win__body">
+          <div class="paint">
+            <div class="paint__tools" role="group" aria-label="Ferramentas de desenho">
+              <button type="button" data-tool="lapis" aria-pressed="false" aria-label="Lápis"><span class="px" data-sprite="lapis"></span></button>
+              <button type="button" data-tool="spray" aria-pressed="false" aria-label="Spray"><span class="px" data-sprite="spray"></span></button>
+              <button type="button" data-tool="borracha" aria-pressed="false" aria-label="Borracha"><span class="px" data-sprite="borracha"></span></button>
+              <button type="button" data-tool="limpar" aria-label="Apagar o desenho"><span class="px" data-sprite="lixeira"></span></button>
             </div>
-
-            <!-- CODE EDITOR -->
-            <div class="hero__editor">
-              <!-- AVATAR 3D: só carrega em telas grandes. Coloque o arquivo em img/avatar.webp (fundo transparente).
-                   Se o arquivo não existir, o bloco se remove sozinho. -->
-              <picture class="hero__avatar">
-                <source media="(min-width: 1200px) and (min-height: 700px)" srcset="img/avatar.webp" />
-                <img
-                  src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-                  alt="Avatar 3D de Lívia Gomes"
-                  width="985"
-                  height="1250"
-                  decoding="async"
-                  onerror="this.closest('picture').remove()"
-                />
-              </picture>
-              <div class="window-mock">
-                <div class="window-mock__bar">
-                  <div class="window-mock__dot window-mock__dot--red"></div>
-                  <div class="window-mock__dot window-mock__dot--yellow"></div>
-                  <div class="window-mock__dot window-mock__dot--green"></div>
-                </div>
-                <div
-                  class="editor-body"
-                  role="img"
-                  aria-label="Trecho de código que resume o perfil: classe LíviaGomes, stack .NET, Angular, TS e Java, foco em aplicações web, arquitetura de microsserviços e DDD"
-                >
-                  <div class="editor-line">
-                    <span class="editor-comment">// livdev.com.br</span>
-                  </div>
-                  <div class="editor-line">
-                    <span class="editor-keyword">class</span>
-                    <span class="editor-class">LíviaGomes</span> {
-                  </div>
-                  <div class="editor-line">
-                    &nbsp;&nbsp;<span class="editor-prop">role</span> =
-                    <span class="editor-string">"Full-Stack Developer"</span>;
-                  </div>
-                  <div class="editor-line">
-                    &nbsp;&nbsp;<span class="editor-prop">stack</span> = [<span
-                      class="editor-string"
-                      >".NET"</span
-                    >, <span class="editor-string">"Angular"</span>,
-                    <span class="editor-string">"TS"</span>,
-                    <span class="editor-string">"Java"</span>];
-                  </div>
-                  <div class="editor-line">
-                    &nbsp;&nbsp;<span class="editor-prop">focus</span> =
-                    <span class="editor-string">"aplicações web"</span>;
-                  </div>
-                  <div class="editor-line">
-                    &nbsp;&nbsp;<span class="editor-prop">arch</span> = [<span
-                      class="editor-string"
-                      >"microsserviços"</span
-                    >, <span class="editor-string">"DDD"</span>];
-                  </div>
-                  <div class="editor-line">}</div>
-                </div>
-              </div>
+            <div class="paint__canvas">
+              <img src="img/livia.jpg" alt="Retrato de Lívia Gomes" width="720" height="900" decoding="async" draggable="false" />
+              <canvas width="240" height="300" aria-hidden="true"></canvas>
             </div>
+            <div class="paint__colors" role="group" aria-label="Cores"></div>
+            <p class="paint__hint">Pode rabiscar, eu deixo.</p>
+          </div>
+          <div class="sobre__text">
+            <h3>Oi! Eu sou a Lívia</h3>
+            <p><strong>Desenvolvedora Full-Stack na Viceri SEIDOR</strong>, onde desenvolvo aplicações web em arquitetura de microsserviços, com backends em .NET/C#, frontends Angular (micro-frontend) e práticas de DDD.</p>
+            <p>Minha trajetória começou no <strong>suporte técnico</strong>, passou por estágio e desenvolvimento em ambientes hospitalares, até chegar ao <strong>desenvolvimento full-stack de grande escala</strong>. Essa jornada me deu visão completa do ciclo de vida do software.</p>
+            <p><strong>Bacharel em Sistemas de Informação pela UNOESTE</strong>, com a melhor média do termo em quatro semestres (Honra ao Mérito FIPP/Unoeste). Busco código limpo, boas práticas de engenharia e soluções que entreguem valor real.</p>
           </div>
         </div>
       </section>
 
-      <!-- ═══════ ABOUT ═══════ -->
-      <section id="sobre" class="about">
-        <div class="about__container">
-          <div class="section-tabs">
-            <a href="#habilidades" class="section-tab section-tab--3"
-              >Habilidades
-              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" /></svg
-            ></a>
-            <a href="#sobre" class="section-tab section-tab--2"
-              >Sobre mim
-              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" /></svg
-            ></a>
-            <a href="#" class="section-tab section-tab--1"
-              >Introdução
-              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" /></svg
-            ></a>
+      <section id="projetos" class="win win--butter" aria-labelledby="projetos-titulo" tabindex="-1">
+        <header class="win__bar">
+          <span class="px" data-sprite="pasta"></span>
+          <h2 class="win__title" id="projetos-titulo">Projetos</h2>
+          <div class="win__controls">
+            <button type="button" data-win="min" aria-label="Minimizar Projetos"><span></span></button>
+            <button type="button" data-win="max" aria-label="Maximizar Projetos"><span></span></button>
+            <button type="button" data-win="close" aria-label="Fechar Projetos"><span></span></button>
           </div>
-          <div class="about__grid reveal">
-            <div class="about__window window-mock">
-              <div class="window-mock__bar">
-                <div class="window-mock__dot window-mock__dot--red"></div>
-                <div class="window-mock__dot window-mock__dot--yellow"></div>
-                <div class="window-mock__dot window-mock__dot--green"></div>
+        </header>
+        <div class="win__body">
+          <div class="fichario">
+            <div class="fichario__abas" aria-label="Projetos">
+              <a class="aba aba--butter" href="#alocacreche">AlocaCreche</a>
+              <a class="aba aba--mint" href="#decodificacao-llm">Decodificação LLM</a>
+              <a class="aba aba--lilac" href="#ativo-e-operante">Ativo e Operante</a>
+              <a class="aba aba--tangerine" href="#faiska-burguer">Faiska Burguer</a>
+            </div>
+            <article tabindex="-1" id="alocacreche" class="pasta pasta--butter">
+              <div class="pasta__main">
+                <h3>AlocaCreche</h3>
+                <p class="pasta__context">Disciplina Arquitetura de Software: Teoria e Prática, turma 2026</p>
+                <p>Estudo de caso de arquitetura: plataforma para prefeituras gerenciarem a inscrição, a fila de espera e a matrícula em creches públicas, substituindo a alocação manual de vagas.</p>
+                <ul class="lista">
+                <li><strong>Concorrência:</strong> evita dupla matrícula na mesma vaga, com lock otimista (<code>@Version</code> e Spring Retry) e lock por turma na fila</li>
+                <li><strong>Reação à liberação de vaga:</strong> quando uma vaga abre, o próximo da fila é alocado automaticamente</li>
+                <li><strong>Proximidade:</strong> sugestão de creches próximas pela distância de Haversine</li>
+                <li><strong>Multi-tenant:</strong> isolamento de dados entre prefeituras com Row-Level Security no PostgreSQL</li>
+                <li><strong>Confiabilidade:</strong> Transactional Outbox para publicar eventos no RabbitMQ</li>
+                </ul>
+                <a class="btn btn--royal" href="https://github.com/liviagomes30/AlocaCreche" target="_blank" rel="noopener noreferrer" aria-label="Ver repositório de AlocaCreche (abre em nova aba)">Ver repositório</a>
               </div>
-              <div class="window-mock__body">
-                <img
-                  class="about__photo"
-                  src="img/livia.jpg"
-                  alt="Retrato de Lívia Gomes"
-                  width="720"
-                  height="900"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <div class="about__strip">
-                  <div class="about__badge" aria-hidden="true">
-                    <svg viewBox="0 0 24 24">
-                      <polyline points="16 18 22 12 16 6" />
-                      <polyline points="8 6 2 12 8 18" />
-                    </svg>
-                  </div>
+              <div class="pasta__side">
+                <div class="arch" role="img" aria-label="Arquitetura: gateway na porta 8080 roteia para o core na porta 8081, que publica eventos via RabbitMQ para o serviço de relatórios na porta 8082">
+                  <div class="arch__node"><b>alocacreche-gateway</b>Porta 8080. API Gateway com limitação de requisições</div>
+                  <div class="arch__link">roteia</div>
+                  <div class="arch__node arch__node--core"><b>alocacreche-core</b>Porta 8081. Monólito modular: inscrição e fila, matrícula, vagas, notificação, segurança e outbox</div>
+                  <div class="arch__link">eventos via RabbitMQ</div>
+                  <div class="arch__node"><b>alocacreche-relatorios</b>Porta 8082. Microsserviço com banco próprio: painel de ocupação e relatórios</div>
                 </div>
+                <p class="nota">Monólito modular no núcleo; microsserviço apenas onde há tolerância a consistência eventual.</p>
+                <ul class="stack" role="list" aria-label="Tecnologias"><li>Java 25</li><li>Spring Boot 3.5</li><li>Spring Cloud Gateway</li><li>Spring Data JPA</li><li>PostgreSQL 16</li><li>Redis 7</li><li>RabbitMQ 3</li><li>Sa-Token</li><li>springdoc-openapi</li><li>Resilience4j</li><li>Maven</li><li>Docker Compose</li></ul>
               </div>
+            </article>
+            <article tabindex="-1" id="decodificacao-llm" class="pasta pasta--mint">
+              <div class="pasta__main">
+                <h3>Estratégias de decodificação para LLMs</h3>
+                <p class="pasta__context">Disciplina de Análise e Projeto de Algoritmos, pós-graduação em Ciência da Computação, Unesp</p>
+                <p>Análise empírica de complexidade e trade-offs em quatro estratégias de decodificação: Greedy, Nucleus Sampling (Top-p) e duas implementações do Min-p, a versão canônica O(|V| log|V|) do Hugging Face e uma versão linear O(|V|) que propus, trocando <code>torch.argsort</code> por <code>probs.max()</code>.</p>
+                <ul class="lista">
+                <li><strong>1.550 execuções controladas</strong> no GPT-2 (CPU)</li>
+                <li>O Greedy degenera: correlação quase perfeita entre entropia e repetição (ρ = -0,975)</li>
+                <li>Nucleus e Min-p, com diferença de tempo de apenas 1,3% em relação ao Greedy</li>
+                <li>Min-p linear sem perda de qualidade</li>
+                </ul>
+                <a class="btn btn--royal" href="https://github.com/liviagomes30/decoding-complexity-llm" target="_blank" rel="noopener noreferrer" aria-label="Ver código e dados de Estratégias de decodificação para LLMs (abre em nova aba)">Ver código e dados</a>
+              </div>
+              <div class="pasta__side">
+                <dl class="medidas">
+                  <div><dt>repetição de bigramas no Greedy</dt><dd>49,8%</dd></div>
+                  <div><dt>repetição no Nucleus e Min-p</dt><dd>&lt;11%</dd></div>
+                  <div><dt>speedup médio do Min-p linear</dt><dd>1,084x</dd></div>
+                </dl>
+                <ul class="stack" role="list" aria-label="Tecnologias"><li>Hugging Face Transformers</li><li>PyTorch</li><li>GPT-2</li><li>Notebooks</li><li>Licença MIT</li></ul>
+              </div>
+            </article>
+            <article tabindex="-1" id="ativo-e-operante" class="pasta pasta--lilac">
+              <div class="pasta__main">
+                <h3>Ativo e Operante!</h3>
+                <p class="pasta__context">Projeto acadêmico</p>
+                <p>Plataforma para fortalecer a cidadania ativa e aprimorar a comunicação entre a população e o poder público.</p>
+                <ul class="lista">
+                <li><strong>Cidadãos:</strong> cadastro simplificado, denúncias com anexo de imagens, acompanhamento de status e dashboard personalizado</li>
+                <li><strong>Administradores:</strong> painel para gerenciar denúncias, tipos de problemas e órgãos competentes, enviar feedback e consultar estatísticas</li>
+                <li>API RESTful com autenticação JWT</li>
+                </ul>
+                <a class="btn btn--royal" href="https://github.com/liviagomes30/ProjetoAtivoOperante" target="_blank" rel="noopener noreferrer" aria-label="Ver repositório de Ativo e Operante (abre em nova aba)">Ver repositório</a>
+              </div>
+              <div class="pasta__side">
+                <ul class="stack" role="list" aria-label="Tecnologias"><li>React</li><li>React-Bootstrap</li><li>React Router DOM</li><li>Axios</li><li>Context API</li><li>Spring Boot</li><li>Spring Data JPA</li><li>PostgreSQL</li><li>JWT</li></ul>
+              </div>
+            </article>
+            <article tabindex="-1" id="faiska-burguer" class="pasta pasta--tangerine">
+              <div class="pasta__main">
+                <h3>Faiska Burguer</h3>
+                <p class="pasta__context">Sistema desktop</p>
+                <p>Sistema para gerenciamento de pedidos em lanchonetes, do cadastro de produtos aos relatórios.</p>
+                <ul class="lista">
+                <li>Cadastro de produtos, categorias e tipos de pagamento</li>
+                <li>Gestão de pedidos: adicionar, editar e excluir itens com cálculo automático de valores</li>
+                <li>Relatórios personalizados em PDF</li>
+                <li>Dados da empresa configuráveis para relatórios e gerenciamento</li>
+                </ul>
+                <a class="btn btn--royal" href="https://github.com/liviagomes30/Projeto-Faiska-Burger" target="_blank" rel="noopener noreferrer" aria-label="Ver repositório de Faiska Burguer (abre em nova aba)">Ver repositório</a>
+              </div>
+              <div class="pasta__side">
+                <ul class="stack" role="list" aria-label="Tecnologias"><li>Java</li><li>JavaFX</li><li>PostgreSQL</li><li>Relatórios PDF</li></ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="habilidades" class="win win--mint" aria-labelledby="habilidades-titulo" tabindex="-1">
+        <header class="win__bar">
+          <span class="px" data-sprite="abas"></span>
+          <h2 class="win__title" id="habilidades-titulo">Habilidades</h2>
+          <div class="win__controls">
+            <button type="button" data-win="min" aria-label="Minimizar Habilidades"><span></span></button>
+            <button type="button" data-win="max" aria-label="Maximizar Habilidades"><span></span></button>
+            <button type="button" data-win="close" aria-label="Fechar Habilidades"><span></span></button>
+          </div>
+        </header>
+        <div class="win__body">
+          <p class="abas__total">Abas abertas: <span data-abas-total>36</span></p>
+          <p class="abas__sub" data-abas-aviso aria-live="polite">Juro que fecho depois.</p>
+          <div class="grupo grupo--butter">
+            <h3>Linguagens</h3>
+            <ul role="list"><li><span>C#</span></li><li><span>TypeScript</span></li><li><span>JavaScript</span></li><li><span>Java</span></li><li><span>SQL</span></li><li><span>HTML</span></li><li><span>CSS</span></li></ul>
+          </div>
+          <div class="grupo grupo--mint">
+            <h3>Frameworks</h3>
+            <ul role="list"><li><span>.NET / ASP.NET</span></li><li><span>Entity Framework</span></li><li><span>Angular</span></li><li><span>RxJS</span></li><li><span>React</span></li><li><span>JavaFX</span></li><li><span>Node.js</span></li><li><span>Spring Boot</span></li></ul>
+          </div>
+          <div class="grupo grupo--lilac">
+            <h3>Bancos de dados</h3>
+            <ul role="list"><li><span>SQL Server</span></li><li><span>PostgreSQL</span></li><li><span>Redis</span></li><li><span>Oracle</span></li></ul>
+          </div>
+          <div class="grupo grupo--tangerine">
+            <h3>DevOps e cloud</h3>
+            <ul role="list"><li><span>Docker</span></li><li><span>Kubernetes</span></li><li><span>Azure DevOps</span></li><li><span>CI/CD</span></li><li><span>AWS</span></li><li><span>Git</span></li></ul>
+          </div>
+          <div class="grupo grupo--coral">
+            <h3>Arquitetura</h3>
+            <ul role="list"><li><span>Microsserviços</span></li><li><span>DDD</span></li><li><span>RabbitMQ</span></li><li><span>Outbox</span></li><li><span>Hexagonal</span></li><li><span>REST APIs</span></li></ul>
+          </div>
+          <div class="grupo grupo--sky">
+            <h3>Ferramentas</h3>
+            <ul role="list"><li><span>VS Code</span></li><li><span>Postman</span></li><li><span>App Insights</span></li><li><span>Keycloak</span></li><li><span>Scrum</span></li></ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="experiencia" class="win win--lilac" aria-labelledby="experiencia-titulo" tabindex="-1">
+        <header class="win__bar">
+          <span class="px" data-sprite="disquete"></span>
+          <h2 class="win__title" id="experiencia-titulo">Experiência</h2>
+          <div class="win__controls">
+            <button type="button" data-win="min" aria-label="Minimizar Experiência"><span></span></button>
+            <button type="button" data-win="max" aria-label="Maximizar Experiência"><span></span></button>
+            <button type="button" data-win="close" aria-label="Fechar Experiência"><span></span></button>
+          </div>
+        </header>
+        <div class="win__body">
+          <div class="update">
+            <aside class="update__side">
+              <p class="update__lead">A Lívia está atualizada.</p>
+              <dl class="numeros">
+                <div><dt>anos em desenvolvimento</dt><dd>+2</dd></div>
+                <div><dt>empresas na trajetória</dt><dd>4</dd></div>
+                <div><dt>repositórios no projeto atual</dt><dd>20+</dd></div>
+              </dl>
+              <h3>Atuação</h3>
+              <ul class="lista">
+                <li>Microsserviços em produção</li>
+                <li>Aplicações web de ponta a ponta</li>
+                <li>Arquitetura backend + frontend</li>
+              </ul>
+            </aside>
+            <ol class="versoes" role="list" reversed>
+              <li class="versao">
+                <span class="versao__num"><span class="px" data-sprite="disquete"></span>v4.0</span>
+                <div>
+                  <h3>Desenvolvedora Full-Stack</h3>
+                  <p class="versao__meta"><b>Viceri SEIDOR</b><span>out 2025 a presente</span></p>
+                  <p>Desenvolvimento e manutenção de aplicações full-stack com .NET/C#, Entity Framework e Angular (micro-frontend), em arquitetura de microsserviços com DDD. Integração backend/frontend, pipelines CI/CD, Azure DevOps, monitoramento com Application Insights, ambientes com Docker e rotinas ágeis com Scrum.</p>
+                  <ul class="stack" role="list" aria-label="Tecnologias"><li>.NET</li><li>Angular</li><li>Docker</li><li>K8s</li><li>DDD</li></ul>
+                </div>
+              </li>
+              <li class="versao">
+                <span class="versao__num"><span class="px" data-sprite="disquete"></span>v3.0</span>
+                <div>
+                  <h3>Técnica de Desenvolvimento II</h3>
+                  <p class="versao__meta"><b>Hospital Regional de Presidente Prudente</b><span>jun a nov 2025</span></p>
+                  <p>Aplicações web com ASP.NET (C#) e Oracle, SQL First para modelagem, jQuery/AJAX para interatividade. Novas funcionalidades, correção de bugs e otimização de consultas.</p>
+                  <ul class="stack" role="list" aria-label="Tecnologias"><li>ASP.NET</li><li>Oracle</li><li>jQuery</li></ul>
+                </div>
+              </li>
+              <li class="versao">
+                <span class="versao__num"><span class="px" data-sprite="disquete"></span>v2.0</span>
+                <div>
+                  <h3>Estagiária de TI</h3>
+                  <p class="versao__meta"><b>TOTVS Oeste</b><span>dez 2024 a jun 2025</span></p>
+                  <p>Estágio em tecnologia da informação com suporte e desenvolvimento de soluções internas.</p>
+                  
+                </div>
+              </li>
+              <li class="versao">
+                <span class="versao__num"><span class="px" data-sprite="disquete"></span>v1.0</span>
+                <div>
+                  <h3>Suporte Técnico</h3>
+                  <p class="versao__meta"><b>Master Soluções</b><span>nov 2023 a nov 2024</span></p>
+                  <p>Atendimento e suporte técnico, diagnóstico e resolução de problemas de software e infraestrutura.</p>
+                  
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section id="merito" class="win win--tangerine" aria-labelledby="merito-titulo" tabindex="-1">
+        <header class="win__bar">
+          <span class="px" data-sprite="trofeu"></span>
+          <h2 class="win__title" id="merito-titulo">Mérito</h2>
+          <div class="win__controls">
+            <button type="button" data-win="min" aria-label="Minimizar Mérito"><span></span></button>
+            <button type="button" data-win="max" aria-label="Maximizar Mérito"><span></span></button>
+            <button type="button" data-win="close" aria-label="Fechar Mérito"><span></span></button>
+          </div>
+        </header>
+        <div class="win__body">
+          <div class="recordes">
+            <h3>4× a melhor média do termo</h3>
+            <p>Seis certificados de Honra ao Mérito concedidos pela FIPP/Unoeste entre 2023 e 2026, todos entre as duas melhores médias do termo no curso de Sistemas de Informação.</p>
+            <table>
+              <thead><tr><th scope="col">Média</th><th scope="col">Termo</th><th scope="col">Período</th><th scope="col">Certificado</th></tr></thead>
+              <tbody>
+                <tr><td>2ª melhor</td><td>7º</td><td>1º semestre de 2026</td><td>ago 2026</td></tr>
+                <tr class="ouro"><td>1ª melhor</td><td>6º</td><td>2º semestre de 2025</td><td>jan 2026</td></tr>
+                <tr class="ouro"><td>1ª melhor</td><td>5º</td><td>1º semestre de 2025</td><td>jul 2025</td></tr>
+                <tr class="ouro"><td>1ª melhor</td><td>4º</td><td>2º semestre de 2024</td><td>jan 2025</td></tr>
+                <tr><td>2ª melhor</td><td>2º</td><td>2º semestre de 2023</td><td>jan 2024</td></tr>
+                <tr class="ouro"><td>1ª melhor</td><td>1º</td><td>1º semestre de 2023</td><td>jul 2023</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="formacao" class="win win--sky" aria-labelledby="formacao-titulo" tabindex="-1">
+        <header class="win__bar">
+          <span class="px" data-sprite="livro"></span>
+          <h2 class="win__title" id="formacao-titulo">Formação</h2>
+          <div class="win__controls">
+            <button type="button" data-win="min" aria-label="Minimizar Formação"><span></span></button>
+            <button type="button" data-win="max" aria-label="Maximizar Formação"><span></span></button>
+            <button type="button" data-win="close" aria-label="Fechar Formação"><span></span></button>
+          </div>
+        </header>
+        <div class="win__body">
+          <div class="livro">
+            <div>
+              <h3>Formação acadêmica</h3>
+              <p><strong>Bacharelado em Sistemas de Informação</strong><br />UNOESTE, Universidade do Oeste Paulista<br />2023 a 2026</p>
+              <p><strong>Técnico em Administração</strong><br />ETEC, Escola Técnica Estadual de São Paulo<br />2019 a 2021</p>
             </div>
             <div>
-              <div class="about__bubble">Oi! Eu sou a Lívia</div>
-              <h2 class="about__heading">Sobre Mim</h2>
-              <div class="about__text">
-                <p>
-                  <strong>Desenvolvedora Full-Stack na Viceri SEIDOR</strong>,
-                  onde desenvolvo aplicações web em arquitetura de
-                  microsserviços, com backends em .NET/C#, frontends Angular
-                  (micro-frontend) e práticas de DDD.
-                </p>
-                <p>
-                  Minha trajetória começou no <strong>suporte técnico</strong>,
-                  passou por estágio e desenvolvimento em ambientes
-                  hospitalares, até chegar ao
-                  <strong>desenvolvimento full-stack de grande escala</strong>.
-                  Essa jornada me deu visão completa do ciclo de vida do
-                  software.
-                </p>
-                <p>
-                  Cursando o último ano de
-                  <strong>Sistemas de Informação na UNOESTE</strong>, com a
-                  melhor média do termo em quatro semestres (Honra ao Mérito
-                  FIPP/Unoeste). Busco código limpo, boas práticas de engenharia
-                  e soluções que entreguem valor real.
-                </p>
-              </div>
+              <h3>Certificações</h3>
+              <ul class="lista">
+                <li>CC50: Introdução à Ciência da Computação, Harvard</li>
+                <li>Curso Completo de Lógica e Programação</li>
+                <li>Curso de Git e GitHub</li>
+                <li>Curso de HTML 5</li>
+                <li>Crescendo e Empreendendo</li>
+              </ul>
             </div>
           </div>
-        </div>
-      </section>
-
-      <!-- ═══════ SKILLS ═══════ -->
-      <section id="habilidades" class="skills">
-        <div class="skills__container">
-          <div class="section-tabs">
-            <a href="#habilidades" class="section-tab section-tab--2"
-              >Habilidades
-              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" /></svg
-            ></a>
-            <a href="#projetos" class="section-tab section-tab--3"
-              >Projetos
-              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" /></svg
-            ></a>
-          </div>
-          <div class="skills__header reveal">
-            <h2 class="big-text">O que<br />eu faço.</h2>
-            <p class="section-subtitle">
-              Um <strong>approach full-stack estratégico</strong> para construir
-              e manter software que escala — da modelagem de domínio ao deploy
-              em produção.
-            </p>
-          </div>
-          <div class="skills__grid reveal">
-            <div class="skill-card">
-              <h3 class="skill-card__title">Linguagens</h3>
-              <div class="skill-card__items">
-                <span class="skill-card__tag">C#</span
-                ><span class="skill-card__tag">TypeScript</span
-                ><span class="skill-card__tag">JavaScript</span
-                ><span class="skill-card__tag">Java</span
-                ><span class="skill-card__tag">SQL</span
-                ><span class="skill-card__tag">HTML</span
-                ><span class="skill-card__tag">CSS</span>
-              </div>
-            </div>
-            <div class="skill-card">
-              <h3 class="skill-card__title">Frameworks</h3>
-              <div class="skill-card__items">
-                <span class="skill-card__tag">.NET / ASP.NET</span
-                ><span class="skill-card__tag">Entity Framework</span
-                ><span class="skill-card__tag">Angular</span
-                ><span class="skill-card__tag">RxJS</span
-                ><span class="skill-card__tag">React</span
-                ><span class="skill-card__tag">JavaFX</span
-                ><span class="skill-card__tag">Node.js</span
-                ><span class="skill-card__tag">Spring Boot</span>
-              </div>
-            </div>
-            <div class="skill-card">
-              <h3 class="skill-card__title">Bancos de Dados</h3>
-              <div class="skill-card__items">
-                <span class="skill-card__tag">SQL Server</span
-                ><span class="skill-card__tag">PostgreSQL</span
-                ><span class="skill-card__tag">Redis</span
-                ><span class="skill-card__tag">Oracle</span>
-              </div>
-            </div>
-            <div class="skill-card">
-              <h3 class="skill-card__title">DevOps &amp; Cloud</h3>
-              <div class="skill-card__items">
-                <span class="skill-card__tag">Docker</span
-                ><span class="skill-card__tag">Kubernetes</span
-                ><span class="skill-card__tag">Azure DevOps</span
-                ><span class="skill-card__tag">CI/CD</span
-                ><span class="skill-card__tag">AWS</span
-                ><span class="skill-card__tag">Git</span>
-              </div>
-            </div>
-            <div class="skill-card">
-              <h3 class="skill-card__title">Arquitetura</h3>
-              <div class="skill-card__items">
-                <span class="skill-card__tag">Microsserviços</span
-                ><span class="skill-card__tag">DDD</span
-                ><span class="skill-card__tag">RabbitMQ</span
-                ><span class="skill-card__tag">Outbox</span
-                ><span class="skill-card__tag">Hexagonal</span
-                ><span class="skill-card__tag">REST APIs</span>
-              </div>
-            </div>
-            <div class="skill-card">
-              <h3 class="skill-card__title">Ferramentas</h3>
-              <div class="skill-card__items">
-                <span class="skill-card__tag">VS Code</span
-                ><span class="skill-card__tag">Postman</span
-                ><span class="skill-card__tag">App Insights</span
-                ><span class="skill-card__tag">Keycloak</span
-                ><span class="skill-card__tag">Scrum</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ═══════ STATS ═══════ -->
-      <section class="stats" aria-label="Números">
-        <div class="stats__container">
-          <div class="stats__header reveal">
-            <h2 class="stats__title">Trajetória<br />&amp; números.</h2>
-            <p class="stats__sub">
-              Uma progressão consistente do suporte técnico ao desenvolvimento
-              full-stack em produção.
-            </p>
-          </div>
-          <div class="stats__row reveal">
-            <div class="stat">
-              <div class="stat__value"><span data-count="2" data-prefix="+">+2</span></div>
-              <div class="stat__label">anos em desenvolvimento</div>
-            </div>
-            <div class="stat">
-              <div class="stat__value"><span data-count="4">4</span></div>
-              <div class="stat__label">empresas na trajetória</div>
-            </div>
-            <div class="stat">
-              <div class="stat__value"><span data-count="20" data-suffix="+">20+</span></div>
-              <div class="stat__label">repositórios no projeto atual</div>
-            </div>
-          </div>
-          <div class="stats__focus reveal">
-            <p class="stats__focus-title">Atuação</p>
-            <ul class="stats__chips" role="list">
-              <li>Microsserviços em produção</li>
-              <li>Aplicações web de ponta a ponta</li>
-              <li>Arquitetura backend + frontend</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- ═══════ PROJECTS ═══════ -->
-      <section id="projetos" class="projects">
-        <div class="projects__container">
-          <div class="section-tabs">
-            <a href="#experiencia" class="section-tab section-tab--3"
-              >Experiência
-              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" /></svg
-            ></a>
-            <a href="#projetos" class="section-tab section-tab--1"
-              >Projetos
-              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" /></svg
-            ></a>
-          </div>
-          <h2 class="big-text projects__title reveal">
-            Trabalhos<br />selecionados.
-          </h2>
-          <p class="section-subtitle reveal">
-            Aplicações web, arquitetura de software e pesquisa aplicada, do
-            backend ao frontend.
-          </p>
-          <div class="projects__grid reveal">
-            <!-- AlocaCreche (destaque) -->
-            <article class="project-card project-card--featured">
-              <div class="project-card__bar">
-                <div class="window-mock__dot window-mock__dot--red"></div>
-                <div class="window-mock__dot window-mock__dot--yellow"></div>
-                <div class="window-mock__dot window-mock__dot--green"></div>
-                <span class="project-card__file">alocacreche</span>
-              </div>
-              <div class="project-card__body">
-                <div class="project-card__main">
-                  <p class="project-card__context">
-                    Disciplina Arquitetura de Software: Teoria e Prática<br />Turma
-                    2026
-                  </p>
-                  <h3 class="project-card__title">AlocaCreche</h3>
-                  <p class="project-card__desc">
-                    Estudo de caso de arquitetura: plataforma para prefeituras
-                    gerenciarem a inscrição, a fila de espera e a matrícula em
-                    creches públicas, substituindo a alocação manual de vagas.
-                  </p>
-                  <ul class="project-card__list">
-                    <li>
-                      <strong>Concorrência:</strong> evita dupla matrícula na
-                      mesma vaga, com lock otimista (<code>@Version</code> e
-                      Spring Retry) e lock por turma na fila
-                    </li>
-                    <li>
-                      <strong>Reação à liberação de vaga:</strong> quando uma
-                      vaga abre, o próximo da fila é alocado automaticamente
-                    </li>
-                    <li>
-                      <strong>Proximidade:</strong> sugestão de creches próximas
-                      pela distância de Haversine
-                    </li>
-                    <li>
-                      <strong>Multi-tenant:</strong> isolamento de dados entre
-                      prefeituras com Row-Level Security no PostgreSQL
-                    </li>
-                    <li>
-                      <strong>Confiabilidade:</strong> Transactional Outbox para
-                      publicar eventos no RabbitMQ
-                    </li>
-                  </ul>
-                  <div class="project-card__stack">
-                    <span>Java 25</span><span>Spring Boot 3.5</span
-                    ><span>Spring Cloud Gateway</span
-                    ><span>Spring Data JPA</span><span>PostgreSQL 16</span
-                    ><span>Redis 7</span><span>RabbitMQ 3</span
-                    ><span>Sa-Token</span><span>springdoc-openapi</span
-                    ><span>Resilience4j</span><span>Maven</span
-                    ><span>Docker Compose</span>
-                  </div>
-                  <div class="project-card__links">
-                    <a
-                      href="https://github.com/liviagomes30/AlocaCreche"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="project-card__link"
-                      aria-label="Ver repositório de AlocaCreche (abre em nova aba)"
-                      >Ver repositório
-                      <svg viewBox="0 0 24 24">
-                        <path d="M7 17 17 7M8 7h9v9" /></svg
-                    ></a>
-                  </div>
-                </div>
-                <div>
-                  <div
-                    class="arch"
-                    role="img"
-                    aria-label="Arquitetura: gateway na porta 8080 roteia para o core na porta 8081, que publica eventos via RabbitMQ para o serviço de relatórios na porta 8082"
-                  >
-                    <div class="arch-node">
-                      <div class="arch-node__name">alocacreche-gateway</div>
-                      <div class="arch-node__meta">
-                        Porta 8080. API Gateway com limitação de requisições
-                      </div>
-                    </div>
-                    <div class="arch-link">roteia</div>
-                    <div class="arch-node arch-node--core">
-                      <div class="arch-node__name">alocacreche-core</div>
-                      <div class="arch-node__meta">
-                        Porta 8081. Monólito modular: inscrição e fila,
-                        matrícula, vagas, notificação, segurança e outbox
-                      </div>
-                    </div>
-                    <div class="arch-link">eventos via RabbitMQ</div>
-                    <div class="arch-node">
-                      <div class="arch-node__name">alocacreche-relatorios</div>
-                      <div class="arch-node__meta">
-                        Porta 8082. Microsserviço com banco próprio: painel de
-                        ocupação e relatórios
-                      </div>
-                    </div>
-                  </div>
-                  <p class="arch-note">
-                    Monólito modular no núcleo; microsserviço apenas onde há
-                    tolerância a consistência eventual.
-                  </p>
-                </div>
-              </div>
-            </article>
-
-            <!-- Ativo e Operante -->
-            <article class="project-card">
-              <div class="project-card__bar">
-                <div class="window-mock__dot window-mock__dot--red"></div>
-                <div class="window-mock__dot window-mock__dot--yellow"></div>
-                <div class="window-mock__dot window-mock__dot--green"></div>
-                <span class="project-card__file">ativo-e-operante</span>
-              </div>
-              <div class="project-card__body">
-                <p class="project-card__context">Projeto acadêmico</p>
-                <h3 class="project-card__title">Ativo e Operante!</h3>
-                <p class="project-card__desc">
-                  Plataforma para fortalecer a cidadania ativa e aprimorar a
-                  comunicação entre a população e o poder público.
-                </p>
-                <ul class="project-card__list">
-                  <li>
-                    <strong>Cidadãos:</strong> cadastro simplificado, denúncias
-                    com anexo de imagens, acompanhamento de status e dashboard
-                    personalizado
-                  </li>
-                  <li>
-                    <strong>Administradores:</strong> painel para gerenciar
-                    denúncias, tipos de problemas e órgãos competentes, enviar
-                    feedback e consultar estatísticas
-                  </li>
-                  <li>API RESTful com autenticação JWT</li>
-                </ul>
-                <div class="project-card__stack">
-                  <span>React</span><span>React-Bootstrap</span
-                  ><span>React Router DOM</span><span>Axios</span
-                  ><span>Context API</span><span>Spring Boot</span
-                  ><span>Spring Data JPA</span><span>PostgreSQL</span
-                  ><span>JWT</span>
-                </div>
-                <div class="project-card__links">
-                  <a
-                    href="https://github.com/liviagomes30/ProjetoAtivoOperante"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="project-card__link"
-                    aria-label="Ver repositório de Ativo e Operante (abre em nova aba)"
-                    >Ver repositório
-                    <svg viewBox="0 0 24 24">
-                      <path d="M7 17 17 7M8 7h9v9" /></svg
-                  ></a>
-                </div>
-              </div>
-            </article>
-
-            <!-- Faiska Burguer -->
-            <article class="project-card">
-              <div class="project-card__bar">
-                <div class="window-mock__dot window-mock__dot--red"></div>
-                <div class="window-mock__dot window-mock__dot--yellow"></div>
-                <div class="window-mock__dot window-mock__dot--green"></div>
-                <span class="project-card__file">faiska-burguer</span>
-              </div>
-              <div class="project-card__body">
-                <p class="project-card__context">Sistema desktop</p>
-                <h3 class="project-card__title">Faiska Burguer</h3>
-                <p class="project-card__desc">
-                  Sistema para gerenciamento de pedidos em lanchonetes, do
-                  cadastro de produtos aos relatórios.
-                </p>
-                <ul class="project-card__list">
-                  <li>Cadastro de produtos, categorias e tipos de pagamento</li>
-                  <li>
-                    Gestão de pedidos: adicionar, editar e excluir itens com
-                    cálculo automático de valores
-                  </li>
-                  <li>Relatórios personalizados em PDF</li>
-                  <li>
-                    Dados da empresa configuráveis para relatórios e
-                    gerenciamento
-                  </li>
-                </ul>
-                <div class="project-card__stack">
-                  <span>Java</span><span>JavaFX</span><span>PostgreSQL</span
-                  ><span>Relatórios PDF</span>
-                </div>
-                <div class="project-card__links">
-                  <a
-                    href="https://github.com/liviagomes30/Projeto-Faiska-Burger"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="project-card__link"
-                    aria-label="Ver repositório de Faiska Burguer (abre em nova aba)"
-                    >Ver repositório
-                    <svg viewBox="0 0 24 24">
-                      <path d="M7 17 17 7M8 7h9v9" /></svg
-                  ></a>
-                </div>
-              </div>
-            </article>
-
-            <!-- Estratégias de decodificação para LLMs (destaque) -->
-            <article class="project-card project-card--featured">
-              <div class="project-card__bar">
-                <div class="window-mock__dot window-mock__dot--red"></div>
-                <div class="window-mock__dot window-mock__dot--yellow"></div>
-                <div class="window-mock__dot window-mock__dot--green"></div>
-                <span class="project-card__file">min-p-decoding</span>
-              </div>
-              <div class="project-card__body">
-                <div class="project-card__main">
-                  <p class="project-card__context">
-                    Disciplina de Análise e Projeto de Algoritmos<br />Pós-graduação
-                    em Ciência da Computação, Unesp
-                  </p>
-                  <h3 class="project-card__title">
-                    Estratégias de decodificação para LLMs
-                  </h3>
-                  <p class="project-card__desc">
-                    Análise empírica de complexidade e trade-offs em quatro
-                    estratégias de decodificação: Greedy, Nucleus Sampling
-                    (Top-p) e duas implementações do Min-p, a versão canônica
-                    O(|V| log|V|) do Hugging Face e uma versão linear O(|V|) que
-                    propus, trocando <code>torch.argsort</code> por
-                    <code>probs.max()</code>.
-                  </p>
-                  <ul class="project-card__list">
-                    <li>
-                      <strong>1.550 execuções controladas</strong> no GPT-2
-                      (CPU)
-                    </li>
-                    <li>
-                      O Greedy degenera: correlação quase perfeita entre
-                      entropia e repetição (ρ = -0,975)
-                    </li>
-                    <li>
-                      Nucleus e Min-p, com diferença de tempo de apenas 1,3% em
-                      relação ao Greedy
-                    </li>
-                    <li>Min-p linear sem perda de qualidade</li>
-                  </ul>
-                  <div class="project-card__stack">
-                    <span>Hugging Face Transformers</span><span>PyTorch</span
-                    ><span>GPT-2</span><span>Notebooks</span
-                    ><span>Licença MIT</span>
-                  </div>
-                  <div class="project-card__links">
-                    <a
-                      href="https://github.com/liviagomes30/decoding-complexity-llm"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="project-card__link"
-                      aria-label="Ver código e dados de Estratégias de decodificação para LLMs (abre em nova aba)"
-                      >Ver código e dados
-                      <svg viewBox="0 0 24 24">
-                        <path d="M7 17 17 7M8 7h9v9" /></svg
-                    ></a>
-                  </div>
-                </div>
-                <div
-                  class="project-metrics"
-                  role="list"
-                  aria-label="Principais resultados"
-                >
-                  <div class="project-metric" role="listitem">
-                    <div class="project-metric__value">49,8%</div>
-                    <div class="project-metric__label">
-                      repetição de bigramas no Greedy
-                    </div>
-                  </div>
-                  <div class="project-metric" role="listitem">
-                    <div class="project-metric__value">&lt;11%</div>
-                    <div class="project-metric__label">
-                      repetição no Nucleus e Min-p
-                    </div>
-                  </div>
-                  <div class="project-metric" role="listitem">
-                    <div class="project-metric__value">1,084x</div>
-                    <div class="project-metric__label">
-                      speedup médio do Min-p linear
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- ═══════ PROCESS ═══════ -->
-      <section class="process" aria-label="Processo de trabalho">
-        <div class="process__container">
-          <div class="section-tabs section-tabs--tight">
-            <a href="#" class="section-tab section-tab--2 section-tab--ghost"
-              >Processo
-              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" /></svg
-            ></a>
-          </div>
-          <div class="process__grid reveal">
-            <div class="process-step">
-              <div class="process-step__circle">
-                <svg viewBox="0 0 24 24">
-                  <circle cx="11" cy="11" r="8" />
-                  <path d="m21 21-4.35-4.35" />
-                </svg>
-              </div>
-              <h3 class="process-step__title">Entender</h3>
-              <p class="process-step__desc">
-                Domínio, requisitos e regras de negócio
-              </p>
-            </div>
-            <div class="process-step">
-              <div class="process-step__circle">
-                <svg viewBox="0 0 24 24">
-                  <rect x="3" y="3" width="18" height="18" rx="2" />
-                  <path d="M3 9h18M9 21V9" />
-                </svg>
-              </div>
-              <h3 class="process-step__title">Projetar</h3>
-              <p class="process-step__desc">
-                Arquitetura, APIs e estrutura de dados
-              </p>
-            </div>
-            <div class="process-step">
-              <div class="process-step__circle">
-                <svg viewBox="0 0 24 24">
-                  <polyline points="16 18 22 12 16 6" />
-                  <polyline points="8 6 2 12 8 18" />
-                </svg>
-              </div>
-              <h3 class="process-step__title">Desenvolver</h3>
-              <p class="process-step__desc">
-                Código limpo, testes e boas práticas
-              </p>
-            </div>
-            <div class="process-step">
-              <div class="process-step__circle">
-                <svg viewBox="0 0 24 24">
-                  <path d="M12 20V10M18 20V4M6 20v-4" />
-                </svg>
-              </div>
-              <h3 class="process-step__title">Entregar</h3>
-              <p class="process-step__desc">
-                Deploy, monitoramento e melhoria contínua
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ═══════ EXPERIENCE ═══════ -->
-      <section id="experiencia" class="experience">
-        <div class="experience__container">
-          <div class="section-tabs">
-            <a href="#contato" class="section-tab section-tab--3"
-              >Contato
-              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" /></svg
-            ></a>
-            <a href="#experiencia" class="section-tab section-tab--1"
-              >Experiência
-              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" /></svg
-            ></a>
-          </div>
-          <h2 class="big-text reveal">Minha<br />experiência.</h2>
-          <div class="experience__list reveal">
-            <article class="exp-card">
-              <div class="exp-card__period">out 2025 — presente</div>
-              <div>
-                <h3 class="exp-card__role">Desenvolvedora Full-Stack</h3>
-                <p class="exp-card__company">Viceri SEIDOR</p>
-                <p class="exp-card__desc">
-                  Desenvolvimento e manutenção de aplicações full-stack com
-                  .NET/C#, Entity Framework e Angular (micro-frontend), em
-                  arquitetura de microsserviços com DDD. Integração
-                  backend/frontend, pipelines CI/CD, Azure DevOps, monitoramento
-                  com Application Insights, ambientes com Docker e rotinas ágeis
-                  com Scrum.
-                </p>
-                <div class="exp-card__tags">
-                  <span class="exp-card__tag">.NET</span
-                  ><span class="exp-card__tag">Angular</span
-                  ><span class="exp-card__tag">Docker</span
-                  ><span class="exp-card__tag">K8s</span
-                  ><span class="exp-card__tag">DDD</span>
-                </div>
-              </div>
-            </article>
-            <article class="exp-card">
-              <div class="exp-card__period">jun — nov 2025</div>
-              <div>
-                <h3 class="exp-card__role">Técnica de Desenvolvimento II</h3>
-                <p class="exp-card__company">
-                  Hospital Regional de Presidente Prudente
-                </p>
-                <p class="exp-card__desc">
-                  Aplicações web com ASP.NET (C#) e Oracle, SQL First para
-                  modelagem, jQuery/AJAX para interatividade. Novas
-                  funcionalidades, correção de bugs e otimização de consultas.
-                </p>
-                <div class="exp-card__tags">
-                  <span class="exp-card__tag">ASP.NET</span
-                  ><span class="exp-card__tag">Oracle</span
-                  ><span class="exp-card__tag">jQuery</span>
-                </div>
-              </div>
-            </article>
-            <article class="exp-card">
-              <div class="exp-card__period">dez 2024 — jun 2025</div>
-              <div>
-                <h3 class="exp-card__role">Estagiária de TI</h3>
-                <p class="exp-card__company">TOTVS Oeste</p>
-                <p class="exp-card__desc">
-                  Estágio em tecnologia da informação com suporte e
-                  desenvolvimento de soluções internas.
-                </p>
-              </div>
-            </article>
-            <article class="exp-card">
-              <div class="exp-card__period">nov 2023 — nov 2024</div>
-              <div>
-                <h3 class="exp-card__role">Suporte Técnico</h3>
-                <p class="exp-card__company">Master Soluções</p>
-                <p class="exp-card__desc">
-                  Atendimento e suporte técnico, diagnóstico e resolução de
-                  problemas de software e infraestrutura.
-                </p>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- ═══════ HONRA AO MÉRITO ═══════ -->
-      <section id="merito" class="honors" aria-labelledby="honors-title">
-        <div class="honors__container">
-          <div class="section-tabs">
-            <a href="#formacao" class="section-tab section-tab--3"
-              >Formação
-              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" /></svg
-            ></a>
-            <a href="#merito" class="section-tab section-tab--1"
-              >Honra ao mérito
-              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" /></svg
-            ></a>
-          </div>
-          <div class="honors__header reveal">
-            <div>
-              <h2 id="honors-title" class="honors__title">
-                4× a melhor<br />média do termo.
-              </h2>
-              <p class="honors__sub">
-                Seis certificados de Honra ao Mérito concedidos pela
-                FIPP/Unoeste entre 2023 e 2026, todos entre as duas melhores
-                médias do termo no curso de Sistemas de Informação.
-              </p>
-            </div>
-            <div class="float-card honors__summary">
-              <div class="float-card__header">
-                <span class="float-card__title">Resumo</span>
-                <div class="float-card__check">
-                  <svg
-                    width="10"
-                    height="10"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="#fff"
-                    stroke-width="3"
-                  >
-                    <path d="M20 6L9 17l-5-5" />
-                  </svg>
-                </div>
-              </div>
-              <div class="float-card__item">
-                <div class="float-card__item-icon">+</div>
-                <span>4 × 1ª melhor média</span>
-              </div>
-              <div class="float-card__item">
-                <div class="float-card__item-icon">+</div>
-                <span>2 × 2ª melhor média</span>
-              </div>
-              <div class="float-card__item">
-                <div class="float-card__item-icon">+</div>
-                <span>6 certificados</span>
-              </div>
-            </div>
-          </div>
-          <div class="honors__grid reveal">
-            <article class="honor-card">
-              <div class="window-mock__bar">
-                <div class="window-mock__dot window-mock__dot--red"></div>
-                <div class="window-mock__dot window-mock__dot--yellow"></div>
-                <div class="window-mock__dot window-mock__dot--green"></div>
-                <span class="honor-card__date">ago 2026</span>
-              </div>
-              <div class="honor-card__body">
-                <div
-                  class="honor-card__rank honor-card__rank--2"
-                  aria-hidden="true"
-                >
-                  2º
-                </div>
-                <div>
-                  <h3 class="honor-card__title">2ª melhor média do 7º termo</h3>
-                  <p class="honor-card__meta">
-                    1º semestre de 2026<br />Sistemas de Informação —
-                    FIPP/Unoeste
-                  </p>
-                </div>
-              </div>
-            </article>
-            <article class="honor-card">
-              <div class="window-mock__bar">
-                <div class="window-mock__dot window-mock__dot--red"></div>
-                <div class="window-mock__dot window-mock__dot--yellow"></div>
-                <div class="window-mock__dot window-mock__dot--green"></div>
-                <span class="honor-card__date">jan 2026</span>
-              </div>
-              <div class="honor-card__body">
-                <div
-                  class="honor-card__rank honor-card__rank--1"
-                  aria-hidden="true"
-                >
-                  1º
-                </div>
-                <div>
-                  <h3 class="honor-card__title">1ª melhor média do 6º termo</h3>
-                  <p class="honor-card__meta">
-                    2º semestre de 2025<br />Sistemas de Informação —
-                    FIPP/Unoeste
-                  </p>
-                </div>
-              </div>
-            </article>
-            <article class="honor-card">
-              <div class="window-mock__bar">
-                <div class="window-mock__dot window-mock__dot--red"></div>
-                <div class="window-mock__dot window-mock__dot--yellow"></div>
-                <div class="window-mock__dot window-mock__dot--green"></div>
-                <span class="honor-card__date">jul 2025</span>
-              </div>
-              <div class="honor-card__body">
-                <div
-                  class="honor-card__rank honor-card__rank--1"
-                  aria-hidden="true"
-                >
-                  1º
-                </div>
-                <div>
-                  <h3 class="honor-card__title">1ª melhor média do 5º termo</h3>
-                  <p class="honor-card__meta">
-                    1º semestre de 2025<br />Sistemas de Informação —
-                    FIPP/Unoeste
-                  </p>
-                </div>
-              </div>
-            </article>
-          </div>
-          <details class="more">
-            <summary class="more__toggle">Ver todos os 6 certificados</summary>
-            <div class="honors__grid more__content">
-            <article class="honor-card">
-              <div class="window-mock__bar">
-                <div class="window-mock__dot window-mock__dot--red"></div>
-                <div class="window-mock__dot window-mock__dot--yellow"></div>
-                <div class="window-mock__dot window-mock__dot--green"></div>
-                <span class="honor-card__date">jan 2025</span>
-              </div>
-              <div class="honor-card__body">
-                <div
-                  class="honor-card__rank honor-card__rank--1"
-                  aria-hidden="true"
-                >
-                  1º
-                </div>
-                <div>
-                  <h3 class="honor-card__title">1ª melhor média do 4º termo</h3>
-                  <p class="honor-card__meta">
-                    2º semestre de 2024<br />Sistemas de Informação —
-                    FIPP/Unoeste
-                  </p>
-                </div>
-              </div>
-            </article>
-            <article class="honor-card">
-              <div class="window-mock__bar">
-                <div class="window-mock__dot window-mock__dot--red"></div>
-                <div class="window-mock__dot window-mock__dot--yellow"></div>
-                <div class="window-mock__dot window-mock__dot--green"></div>
-                <span class="honor-card__date">jan 2024</span>
-              </div>
-              <div class="honor-card__body">
-                <div
-                  class="honor-card__rank honor-card__rank--2"
-                  aria-hidden="true"
-                >
-                  2º
-                </div>
-                <div>
-                  <h3 class="honor-card__title">2ª melhor média do 2º termo</h3>
-                  <p class="honor-card__meta">
-                    2º semestre de 2023<br />Sistemas de Informação —
-                    FIPP/Unoeste
-                  </p>
-                </div>
-              </div>
-            </article>
-            <article class="honor-card">
-              <div class="window-mock__bar">
-                <div class="window-mock__dot window-mock__dot--red"></div>
-                <div class="window-mock__dot window-mock__dot--yellow"></div>
-                <div class="window-mock__dot window-mock__dot--green"></div>
-                <span class="honor-card__date">jul 2023</span>
-              </div>
-              <div class="honor-card__body">
-                <div
-                  class="honor-card__rank honor-card__rank--1"
-                  aria-hidden="true"
-                >
-                  1º
-                </div>
-                <div>
-                  <h3 class="honor-card__title">1ª melhor média do 1º termo</h3>
-                  <p class="honor-card__meta">
-                    1º semestre de 2023<br />Sistemas de Informação —
-                    FIPP/Unoeste
-                  </p>
-                </div>
-              </div>
-            </article>
-            </div>
+          <h3>Eventos de computação</h3>
+          <p>Semana de Computação e Informática da FIPP/Unoeste (INFOESTE): três edições, 92 horas de atividades.</p>
+          <details class="topico">
+            <summary>INFOESTE 2023<span>44 h</span></summary>
+            <p>35ª edição, 23 a 27 de outubro de 2023</p>
+            <ul class="lista"><li>Introdução ao Desenvolvimento Front End</li><li>Git e GitHub em Ação: Criação de Repositórios e Colaboração Eficiente</li><li>Desenvolvimento de Aplicativos Web com Angular, Material UI e Firebase: Da Teoria à Prática (DevFest)</li></ul>
+          </details>
+          <details class="topico">
+            <summary>INFOESTE 2024<span>40 h</span></summary>
+            <p>36ª edição, 28 de outubro a 1º de novembro de 2024</p>
+            <ul class="lista"><li>Kubernetes: Aprenda como o Magalu Escala suas APPs (DevFest)</li><li>Linguagem de Programação Go (GoLang): do Básico ao Desafio Técnico (DevFest)</li><li>Introdução ao ReactJs</li><li>Desenvolvimento Mobile e Web com Angular</li></ul>
+          </details>
+          <details class="topico">
+            <summary>INFOESTE 2026<span>8 h</span></summary>
+            <p>38ª edição, 26 a 30 de outubro de 2026</p>
+            <ul class="lista"><li>Construindo e entregando APIs escaláveis em ASP.NET Core com arquitetura moderna e pipelines de CI/CD na Cloud Azure</li></ul>
           </details>
         </div>
       </section>
 
-      <!-- ═══════ EDUCATION ═══════ -->
-      <section id="formacao" class="education" aria-labelledby="edu-title">
-        <div class="education__container">
-          <h2 id="edu-title" class="big-text big-text--light reveal">
-            Formação &amp;<br />certificações.
-          </h2>
-          <div class="education__grid reveal">
-            <div>
-              <h3 class="edu-block__title">Formação acadêmica</h3>
-              <div class="edu-item">
-                <h4 class="edu-item__degree">Sistemas de Informação</h4>
-                <p class="edu-item__school">
-                  UNOESTE — Universidade do Oeste Paulista
-                </p>
-                <p class="edu-item__period">2023 — 2026</p>
-              </div>
-              <div class="edu-item">
-                <h4 class="edu-item__degree">Técnico em Administração</h4>
-                <p class="edu-item__school">
-                  ETEC — Escola Técnica Estadual de São Paulo
-                </p>
-                <p class="edu-item__period">2019 — 2021</p>
-              </div>
-            </div>
-            <div>
-              <h3 class="edu-block__title">Certificações</h3>
-              <div class="cert-item">
-                <div class="cert-dot"></div>
-                <span>CC50: Introdução à Ciência da Computação — Harvard</span>
-              </div>
-              <div class="cert-item">
-                <div class="cert-dot"></div>
-                <span>Curso Completo de Lógica e Programação</span>
-              </div>
-              <div class="cert-item">
-                <div class="cert-dot"></div>
-                <span>Curso de Git e GitHub</span>
-              </div>
-              <div class="cert-item">
-                <div class="cert-dot"></div>
-                <span>Curso de HTML 5</span>
-              </div>
-              <div class="cert-item">
-                <div class="cert-dot"></div>
-                <span>Crescendo e Empreendendo</span>
-              </div>
-            </div>
+      <section id="processo" class="win win--royal" aria-labelledby="processo-titulo" tabindex="-1">
+        <header class="win__bar">
+          <span class="px" data-sprite="instalar"></span>
+          <h2 class="win__title" id="processo-titulo">Instalar Lívia</h2>
+          <div class="win__controls">
+            <button type="button" data-win="min" aria-label="Minimizar Instalar Lívia"><span></span></button>
+            <button type="button" data-win="max" aria-label="Maximizar Instalar Lívia"><span></span></button>
+            <button type="button" data-win="close" aria-label="Fechar Instalar Lívia"><span></span></button>
           </div>
-
-          <div class="infoeste reveal">
-            <div class="infoeste__header">
-              <h3 class="edu-block__title">Eventos de computação</h3>
-              <p class="infoeste__sub">
-                Semana de Computação e Informática da FIPP/Unoeste (INFOESTE):
-                três edições, 92 horas de atividades.
-              </p>
-            </div>
-            <details class="more">
-              <summary class="more__toggle">Ver os cursos de cada edição</summary>
-              <div class="infoeste__grid more__content">
-              <article class="event-card">
-                <header class="event-card__head">
-                  <div>
-                    <p class="event-card__edition">35ª edição</p>
-                    <h4 class="event-card__name">INFOESTE 2023</h4>
-                    <p class="event-card__dates">23 a 27 de outubro de 2023</p>
-                  </div>
-                  <p class="event-card__hours" aria-label="44 horas">
-                    <span>44</span>h
-                  </p>
-                </header>
-                <p class="event-card__label">Cursos</p>
-                <ul class="event-card__list">
-                  <li>Introdução ao Desenvolvimento Front End</li>
-                  <li>
-                    Git e GitHub em Ação: Criação de Repositórios e Colaboração
-                    Eficiente
-                  </li>
-                  <li>
-                    Desenvolvimento de Aplicativos Web com Angular, Material UI
-                    e Firebase: Da Teoria à Prática
-                    <span class="event-card__tag">DevFest</span>
-                  </li>
-                </ul>
-              </article>
-              <article class="event-card">
-                <header class="event-card__head">
-                  <div>
-                    <p class="event-card__edition">36ª edição</p>
-                    <h4 class="event-card__name">INFOESTE 2024</h4>
-                    <p class="event-card__dates">
-                      28 de outubro a 1º de novembro de 2024
-                    </p>
-                  </div>
-                  <p class="event-card__hours" aria-label="40 horas">
-                    <span>40</span>h
-                  </p>
-                </header>
-                <p class="event-card__label">Cursos</p>
-                <ul class="event-card__list">
-                  <li>
-                    Kubernetes: Aprenda como o Magalu Escala suas APPs
-                    <span class="event-card__tag">DevFest</span>
-                  </li>
-                  <li>
-                    Linguagem de Programação Go (GoLang): do Básico ao Desafio
-                    Técnico <span class="event-card__tag">DevFest</span>
-                  </li>
-                  <li>Introdução ao ReactJs</li>
-                  <li>Desenvolvimento Mobile e Web com Angular</li>
-                </ul>
-              </article>
-              <article class="event-card">
-                <header class="event-card__head">
-                  <div>
-                    <p class="event-card__edition">38ª edição</p>
-                    <h4 class="event-card__name">INFOESTE 2026</h4>
-                    <p class="event-card__dates">26 a 30 de outubro de 2026</p>
-                  </div>
-                  <p class="event-card__hours" aria-label="8 horas">
-                    <span>8</span>h
-                  </p>
-                </header>
-                <p class="event-card__label">Curso</p>
-                <ul class="event-card__list">
-                  <li>
-                    Construindo e entregando APIs escaláveis em ASP.NET Core com
-                    arquitetura moderna e pipelines de CI/CD na Cloud Azure
-                  </li>
-                </ul>
-              </article>
-            </div>
-            </details>
+        </header>
+        <div class="win__body">
+          <p class="setup__intro">É assim que eu entro em um projeto.</p>
+          <ol class="setup" role="list">
+            <li class="setup__passo"><span class="setup__n">1</span><div><h3>Entender</h3><p>Domínio, requisitos e regras de negócio</p></div></li>
+            <li class="setup__passo"><span class="setup__n">2</span><div><h3>Projetar</h3><p>Arquitetura, APIs e estrutura de dados</p></div></li>
+            <li class="setup__passo"><span class="setup__n">3</span><div><h3>Desenvolver</h3><p>Código limpo, testes e boas práticas</p></div></li>
+            <li class="setup__passo"><span class="setup__n">4</span><div><h3>Entregar</h3><p>Deploy, monitoramento e melhoria contínua</p></div></li>
+          </ol>
+          <div class="barra" aria-hidden="true"><span></span></div>
+          <div class="acoes">
+            <button type="button" class="btn" data-setup="voltar">Voltar</button>
+            <button type="button" class="btn btn--royal" data-setup="avancar">Avançar</button>
+            <a class="btn btn--royal" data-setup="concluir" href="#contato">Falar com a Lívia</a>
           </div>
         </div>
       </section>
 
-      <!-- ═══════ CONTACT ═══════ -->
-      <section id="contato" class="contact">
-        <div class="contact__container reveal">
-          <div>
-            <h2 class="contact__massive">Vamos<br />trabalhar<br />juntos!</h2>
-            <p class="contact__sub">
-              Adoraria ajudar a construir algo incrível com tecnologia e
-              propósito
-            </p>
+      <section id="contato" class="win win--coral" aria-labelledby="contato-titulo" tabindex="-1">
+        <header class="win__bar">
+          <span class="px" data-sprite="carta"></span>
+          <h2 class="win__title" id="contato-titulo">Contato</h2>
+          <div class="win__controls">
+            <button type="button" data-win="min" aria-label="Minimizar Contato"><span></span></button>
+            <button type="button" data-win="max" aria-label="Maximizar Contato"><span></span></button>
+            <button type="button" data-win="close" aria-label="Fechar Contato"><span></span></button>
           </div>
-          <div class="contact__card">
-            <div class="contact__card-header">
-              <span class="contact__card-title">Contato</span>
-              <div class="contact__card-check">
-                <svg
-                  width="12"
-                  height="12"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#fff"
-                  stroke-width="3"
-                >
-                  <path d="M20 6L9 17l-5-5" />
-                </svg>
-              </div>
+        </header>
+        <div class="win__body">
+          <p class="contato__frase">Adoraria ajudar a construir algo incrível com tecnologia e propósito.</p>
+          <div class="contato">
+            <form class="msg">
+              <label for="msg-assunto">Assunto</label>
+              <input id="msg-assunto" name="assunto" autocomplete="off" value="Vamos trabalhar juntos!" />
+              <label for="msg-texto">Mensagem</label>
+              <textarea id="msg-texto" name="texto" rows="6" placeholder="Oi, Lívia! Vi seu portfólio e..."></textarea>
+              <button type="submit" class="btn btn--royal">Enviar pelo WhatsApp</button>
+            </form>
+            <div class="contato__links">
+              <h3>Ou por aqui</h3>
+              <a href="mailto:liviagomes30@gmail.com">liviagomes30@gmail.com</a>
+              <a href="https://www.linkedin.com/in/liviagomesdesouza" target="_blank" rel="noopener noreferrer">linkedin.com/in/liviagomesdesouza</a>
+              <a href="https://github.com/liviagomes30" target="_blank" rel="noopener noreferrer">github.com/liviagomes30</a>
             </div>
-            <a href="mailto:liviagomes30@gmail.com" class="contact__link"
-              ><div class="contact__link-icon">
-                <svg viewBox="0 0 24 24">
-                  <rect x="2" y="4" width="20" height="16" rx="2" />
-                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                </svg>
-              </div>
-              liviagomes30@gmail.com</a
-            >
-            <a
-              href="https://www.linkedin.com/in/liviagomesdesouza"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="contact__link"
-              ><div class="contact__link-icon contact__link-icon--fill">
-                <svg viewBox="0 0 24 24">
-                  <path
-                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
-                  />
-                </svg>
-              </div>
-              linkedin.com/in/liviagomesdesouza</a
-            >
-            <a
-              href="https://github.com/liviagomes30"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="contact__link"
-              ><div class="contact__link-icon contact__link-icon--fill">
-                <svg viewBox="0 0 24 24">
-                  <path
-                    d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
-                  />
-                </svg>
-              </div>
-              github.com/liviagomes30</a
-            >
           </div>
         </div>
       </section>
+
+      <section id="lixeira" class="win win--ink win--extra" aria-labelledby="lixeira-titulo" tabindex="-1">
+        <header class="win__bar">
+          <span class="px" data-sprite="lixeira"></span>
+          <h2 class="win__title" id="lixeira-titulo">Lixeira</h2>
+          <div class="win__controls">
+            <button type="button" data-win="min" aria-label="Minimizar Lixeira"><span></span></button>
+            <button type="button" data-win="max" aria-label="Maximizar Lixeira"><span></span></button>
+            <button type="button" data-win="close" aria-label="Fechar Lixeira"><span></span></button>
+          </div>
+        </header>
+        <div class="win__body">
+          <ul class="lixo" role="list">
+            <li><span class="px" data-sprite="papel"></span>portfolio_final_v2_agora-vai.html</li>
+            <li><span class="px" data-sprite="papel"></span>TODO: arrumar depois.txt</li>
+            <li><span class="px" data-sprite="papel"></span>funciona-na-minha-maquina.dll</li>
+            <li><span class="px" data-sprite="papel"></span>deploy-de-sexta.bat</li>
+          </ul>
+          <p class="nota">Estes itens não podem ser restaurados. Ainda bem.</p>
+        </div>
+      </section>
+
     </main>
 
-    <footer class="footer">
-      <div class="footer__inner">
-        <span>Lívia Gomes de Souza — 2026</span><span>livdev.com.br</span>
+    <div class="byte">
+      <p class="byte__fala" role="status"></p>
+      <button type="button" class="byte__corpo" aria-label="Byte, o mascote. Clique para ouvir uma dica ou piada"></button>
+    </div>
+
+    <footer class="tarefas">
+      <button type="button" class="iniciar" aria-expanded="false" aria-controls="menu">
+        <span class="px" data-sprite="girassol"></span>Iniciar
+      </button>
+      <ul class="tarefas__janelas" role="list" aria-label="Janelas abertas"></ul>
+      <div class="bandeja">
+        <button type="button" class="bandeja__ceu" aria-label="Mudar a hora do cenário"><span class="px" data-sprite="sol"></span></button>
+        <time class="bandeja__hora"></time>
       </div>
     </footer>
 
-    <script src="js/nav.js" defer></script>
-    <script src="js/reveal.js" defer></script>
-    <script src="js/nav-active.js" defer></script>
-    <script src="js/stats.js" defer></script>
-    <script src="js/avatar.js" defer></script>
-    <script src="js/mascot.js" defer></script>
+    <div id="menu" class="menu" hidden>
+      <div class="menu__user">
+        <img src="img/livia-icone.webp" alt="" width="168" height="168" loading="lazy" decoding="async" />
+        <p>Lívia Gomes de Souza<span>livdev.com.br</span></p>
+      </div>
+      <nav aria-label="Menu Iniciar">
+        <ul role="list">
+              <li><a href="#sobre"><span class="px" data-sprite="retrato"></span><span>Sobre mim</span></a></li>
+              <li><a href="#projetos"><span class="px" data-sprite="pasta"></span><span>Projetos</span></a></li>
+              <li><a href="#habilidades"><span class="px" data-sprite="abas"></span><span>Habilidades</span></a></li>
+              <li><a href="#experiencia"><span class="px" data-sprite="disquete"></span><span>Experiência</span></a></li>
+              <li><a href="#merito"><span class="px" data-sprite="trofeu"></span><span>Mérito</span></a></li>
+              <li><a href="#formacao"><span class="px" data-sprite="livro"></span><span>Formação</span></a></li>
+              <li><a href="#processo"><span class="px" data-sprite="instalar"></span><span>Instalar Lívia</span></a></li>
+              <li><a href="#contato"><span class="px" data-sprite="carta"></span><span>Contato</span></a></li>
+        </ul>
+      </nav>
+      <div class="menu__fim">
+        <button type="button" data-acao="leitura"><span class="px" data-sprite="papel"></span><span data-leitura-texto>Modo de leitura</span></button>
+        <button type="button" data-acao="desligar"><span class="px" data-sprite="desligar"></span>Desligar</button>
+      </div>
+    </div>
+
+    <dialog class="desligar" aria-labelledby="desligar-titulo">
+      <h2 id="desligar-titulo">Escolha uma opção</h2>
+      <ul role="list">
+        <li><button type="button" data-destino="contato">Contratar a Lívia</button></li>
+        <li><button type="button" data-destino="projetos">Ver os projetos</button></li>
+        <li><button type="button" data-destino="merito">Ver os recordes</button></li>
+        <li><button type="button" data-destino="">Voltar ao desktop</button></li>
+      </ul>
+      <p>Selecione com as setas ▲▼ e confirme com Enter</p>
+    </dialog>
+
+    <div class="boot" aria-hidden="true">
+      <p>livOS</p>
+      <div class="barra"><span></span></div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
   </body>
 </html>
